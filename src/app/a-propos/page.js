@@ -193,7 +193,7 @@ export default function AboutPage() {
             <h2 className="editorial">Parlons de votre situation.</h2>
             <p className={styles.closingDescription}>
               Expliquez-nous votre activité et ce que vous attendez de votre
-              accompagnement comptable
+              accompagnement comptable.
             </p>
           </div>
 
