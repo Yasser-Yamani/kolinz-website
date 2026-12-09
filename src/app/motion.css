@@ -1,0 +1,79 @@
+/* Shared Kolinz motion language. All content is visible without JavaScript. */
+:root {
+  --motion-sweep: cubic-bezier(.22,1,.36,1);
+  --motion-spring: cubic-bezier(.2,.8,.2,1.12);
+}
+
+.k-button {
+  border-radius: 3px;
+  transition: translate 350ms var(--motion-spring), box-shadow 400ms ease, border-color 250ms ease;
+}
+.k-button::before {
+  inset: -1px;
+  background: var(--gold-light);
+  transform: translateX(-105%) skewX(-12deg);
+  transform-origin: left;
+  transition: transform 650ms var(--motion-sweep);
+}
+.k-button::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(110px circle at var(--pointer-x, 50%) var(--pointer-y, 50%), rgb(255 255 255 / 65%), transparent 75%);
+  transition: opacity 350ms ease;
+}
+.k-button:is(:hover,:focus-visible)::before { transform: translateX(0) skewX(0); }
+.k-button:is(:hover,:focus-visible)::after { opacity: 1; }
+.k-button:is(:hover,:focus-visible) { translate: 0 -3px; box-shadow: 0 12px 30px rgb(29 22 32 / 16%); }
+.k-button:active { translate: 0 1px; box-shadow: 0 2px 7px rgb(29 22 32 / 12%); transition-duration: 100ms; }
+.k-button__arrow { width: 30px; height: 30px; border-radius: 50%; background: rgb(41 31 44 / 7%); transition: background 300ms; }
+.k-button:is(:hover,:focus-visible) .k-button__arrow { background: rgb(41 31 44 / 12%); }
+.k-button:is(:hover,:focus-visible) .k-button__arrow svg { animation: kolinz-arrow-pass 550ms var(--motion-sweep); }
+.k-button:disabled { translate: none; box-shadow: none; }
+
+[data-motion-card] {
+  position: relative;
+  transition: translate 500ms var(--motion-sweep), box-shadow 500ms ease, background-color 350ms ease;
+}
+[data-motion-card]:focus-within { box-shadow: 0 16px 32px -22px rgb(29 22 32 / 35%); }
+[data-glow] { position: relative; }
+[data-glow]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(280px circle at var(--pointer-x, 50%) var(--pointer-y, 50%), rgb(231 212 158 / 10%), transparent 75%);
+  opacity: 0;
+  transition: opacity 500ms ease;
+}
+[data-glow]:hover::after { opacity: 1; }
+
+/* Ordinary text links keep their own color and arrow direction. */
+main a:not(.k-button), footer a { transition-timing-function: var(--motion-sweep); }
+[data-motion-link] { transition: padding-inline 400ms var(--motion-sweep), background 350ms ease; }
+[data-motion-link]:is(:hover,:focus-visible) { padding-inline: 12px; background: rgb(231 212 158 / 6%); }
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  [data-motion-card]:hover { translate: 0 -5px; box-shadow: 0 18px 32px -24px rgb(29 22 32 / 40%); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  [data-reveal][data-reveal-state="pending"] { opacity: 0; }
+  main > section:first-child h1 { animation: kolinz-heading 950ms var(--motion-sweep) both; }
+  main > section:first-child h1 em { animation: kolinz-gold 1250ms ease both; }
+  @keyframes kolinz-heading {
+    from { opacity: 0; clip-path: inset(0 0 100% 0); transform: translateY(16px); }
+    to { opacity: 1; clip-path: inset(0 0 0 0); transform: none; }
+  }
+  @keyframes kolinz-gold { from { opacity: .15; } to { opacity: 1; } }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal] { opacity: 1 !important; transform: none !important; }
+  .k-button, [data-motion-card] { translate: none !important; }
+  [data-glow]::after, .k-button::after { display: none; }
+}
+@media print {
+  [data-reveal] { opacity: 1 !important; transform: none !important; }
+}

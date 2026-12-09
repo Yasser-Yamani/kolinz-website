@@ -1,0 +1,430 @@
+.hero {
+  overflow: hidden;
+  padding: 30px 0 0;
+  background: var(--stone);
+}
+
+.breadcrumb {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  color: var(--ink-secondary);
+  font-size: 13px;
+}
+
+.breadcrumb a {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.breadcrumb > span[aria-hidden] {
+  color: var(--gold-ink);
+}
+
+.heroGrid {
+  display: grid;
+  grid-template-columns: 1.5fr 0.7fr;
+  align-items: end;
+  gap: 50px;
+  padding: 70px 0;
+}
+
+.heroGrid .eyebrow {
+  color: var(--gold-ink);
+}
+
+.heroGrid h1 {
+  margin-top: 26px;
+  font-size: clamp(52px, 5.7vw, 84px);
+  line-height: 1.04;
+}
+
+.heroGrid h1 em {
+  color: var(--gold-ink);
+  font-weight: 400;
+}
+
+.heroDescription {
+  max-width: 370px;
+  padding-bottom: 5px;
+  color: var(--ink-secondary);
+  font-size: 17px;
+  line-height: 1.9;
+}
+
+.heroRule {
+  position: relative;
+  height: 1px;
+  background: var(--line);
+}
+
+.heroRule > span {
+  display: block;
+  width: 100px;
+  height: 1px;
+  background: var(--gold-ink);
+}
+
+.presentation {
+  padding-block: var(--section-space);
+  background: var(--stone);
+}
+
+.presentationGrid {
+  display: grid;
+  grid-template-columns: 0.85fr 1.15fr;
+  align-items: center;
+  gap: clamp(45px, 8vw, 130px);
+}
+
+.profilePanel {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: clamp(28px, 4vw, 55px);
+  color: var(--text-on-dark);
+  background: var(--aubergine);
+}
+
+.profilePanel::before,
+.profilePanel::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.profilePanel::before {
+  inset: 16px;
+  border: 1px solid var(--line-dark);
+  transition: inset 500ms var(--ease-out);
+}
+
+.profilePanel::after {
+  top: 20%;
+  right: -65px;
+  width: 260px;
+  height: 260px;
+  border: 1px solid var(--line-dark);
+  border-radius: 50%;
+  transition: transform 700ms var(--ease-out);
+}
+
+.profilePanel:hover::before {
+  inset: 22px;
+}
+
+.profilePanel:hover::after {
+  transform: translate(-20px, 15px);
+}
+
+.profilePanel > .eyebrow {
+  color: var(--gold);
+  font-size: 11px;
+}
+
+.initials {
+  margin: 30px 0 20px;
+  color: var(--gold);
+  font-family: var(--font-editorial), Georgia, serif;
+  font-size: clamp(110px, 13vw, 190px);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.09em;
+}
+
+.profileIdentity h2 {
+  font-family: var(--font-editorial), Georgia, serif;
+  font-size: 38px;
+}
+
+.profileIdentity p {
+  margin-top: 9px;
+  color: var(--muted-on-dark);
+  font-size: 15px;
+}
+
+.profileLocation {
+  display: block;
+  margin-top: 34px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line-dark);
+  color: var(--muted-on-dark);
+  font-size: 13px;
+}
+
+.presentationCopy > .eyebrow {
+  color: var(--gold-ink);
+}
+
+.presentationCopy h2 {
+  margin-top: 23px;
+  margin-bottom: 28px;
+  font-size: clamp(42px, 4.2vw, 62px);
+}
+
+.presentationCopy > p:not(.eyebrow) {
+  color: var(--ink-secondary);
+  font-size: 17px;
+  line-height: 1.9;
+}
+
+.presentationCopy > p + p {
+  margin-top: 22px;
+}
+
+.textLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 24px;
+  margin-top: 30px;
+  padding-block: 9px;
+  border-bottom: 1px solid var(--gold-ink);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.textLink svg {
+  transition: transform 300ms var(--ease-out);
+}
+
+.textLink:hover svg,
+.textLink:focus-visible svg {
+  transform: translateX(5px);
+}
+
+.mission {
+  padding-block: clamp(60px, 7vw, 100px);
+  color: var(--text-on-dark);
+  background: var(--aubergine-deep);
+}
+
+.missionGrid {
+  display: grid;
+  grid-template-columns: 0.6fr 1.4fr;
+  gap: 40px;
+}
+
+.missionGrid > .eyebrow {
+  padding-top: 12px;
+  color: var(--gold);
+}
+
+.missionGrid h2 {
+  max-width: 800px;
+  font-size: clamp(42px, 4.7vw, 68px);
+}
+
+.missionGrid > div > p {
+  max-width: 660px;
+  margin-top: 26px;
+  color: var(--muted-on-dark);
+  font-size: 17px;
+  line-height: 1.9;
+}
+
+.principles {
+  padding-block: var(--section-space);
+  background: var(--paper);
+}
+
+.sectionHeading {
+  display: grid;
+  grid-template-columns: 0.6fr 1.4fr;
+  gap: 40px;
+  margin-bottom: 54px;
+}
+
+.sectionHeading > .eyebrow {
+  padding-top: 12px;
+  color: var(--gold-ink);
+}
+
+.sectionHeading h2 {
+  font-size: clamp(42px, 4.7vw, 68px);
+}
+
+.principlesGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border-top: 1px solid var(--line);
+}
+
+.principle {
+  position: relative;
+  padding: 32px 26px 10px;
+  border-left: 1px solid var(--line);
+}
+
+.principle:last-child {
+  border-right: 1px solid var(--line);
+}
+
+.principle::before {
+  content: "";
+  position: absolute;
+  top: -1px;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--gold-ink);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 450ms var(--ease-out);
+}
+
+.principle:hover::before {
+  transform: scaleX(1);
+}
+
+.principleNumber {
+  color: var(--gold-ink);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+
+.principle h3 {
+  margin-top: 28px;
+  font-family: var(--font-editorial), Georgia, serif;
+  font-size: 32px;
+}
+
+.principle p {
+  margin-top: 16px;
+  color: var(--ink-secondary);
+  font-size: 16px;
+  line-height: 1.85;
+}
+
+.closing {
+  padding-block: clamp(60px, 7vw, 100px);
+  border-top: 1px solid var(--line);
+  background: var(--stone-deep);
+}
+
+.closingInner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 40px;
+}
+
+.closingInner .eyebrow {
+  color: var(--gold-ink);
+}
+
+.closingInner h2 {
+  margin-top: 20px;
+  font-size: clamp(40px, 4vw, 58px);
+}
+
+.closingDescription {
+  max-width: 580px;
+  margin-top: 18px;
+  color: var(--ink-secondary);
+  font-size: 16px;
+}
+
+.closingInner > a {
+  flex-shrink: 0;
+}
+
+@keyframes aboutEnter {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .heroGrid {
+    animation: aboutEnter 800ms var(--ease-out) both;
+  }
+}
+
+@media (max-width: 1100px) {
+  .heroGrid {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+
+  .heroDescription {
+    max-width: 630px;
+  }
+
+  .principlesGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .principle {
+    padding-bottom: 32px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .principle:nth-child(2) {
+    border-right: 1px solid var(--line);
+  }
+}
+
+@media (max-width: 760px) {
+  .heroGrid {
+    padding-block: 45px;
+  }
+
+  .presentationGrid,
+  .missionGrid,
+  .sectionHeading {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .profilePanel {
+    width: 100%;
+    max-width: 460px;
+  }
+
+  .initials {
+    font-size: 140px;
+  }
+
+  .missionGrid > .eyebrow,
+  .sectionHeading > .eyebrow {
+    padding-top: 0;
+  }
+
+  .closingInner {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 480px) {
+  .heroGrid h1 {
+    font-size: 49px;
+  }
+
+  .principlesGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .principle {
+    border-right: 1px solid var(--line);
+  }
+}
+
+.principle { position: relative; }
+.principle::before { content: ""; position: absolute; top: 0; left: 0; width: 100%; height: 2px; background: var(--gold-ink); transform: scaleX(0); transform-origin: left; transition: transform 600ms var(--ease-out); }
+.principle:hover::before { transform: scaleX(1); }
+.principleNumber { display: inline-block; transition: translate 500ms var(--ease-out), color 350ms; }
+.principle:hover .principleNumber { translate: 5px -3px; color: var(--gold-ink); }
+/* The profile already owns its decorative pseudo-elements. */
+.profilePanel[data-glow]::after { inset: auto; top: 20%; right: -65px; opacity: 1; background: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .heroRule > span { animation: ruleEnter 1400ms var(--ease-out) both; transform-origin: left; }
+  @keyframes ruleEnter { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+}

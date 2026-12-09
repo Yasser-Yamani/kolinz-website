@@ -1,0 +1,213 @@
+.footer {
+  padding-top: 72px;
+  border-top: 1px solid var(--line-dark);
+  color: var(--text-on-dark);
+  background: var(--aubergine);
+}
+
+.footer :focus-visible {
+  outline-color: var(--gold);
+}
+
+.top {
+  display: grid;
+  grid-template-columns: 1.35fr 0.8fr 1fr 1fr;
+  gap: 40px;
+  padding-bottom: 56px;
+}
+
+.brand > a {
+  display: inline-block;
+}
+
+.logo {
+  width: 190px;
+  height: auto;
+}
+
+.brand > p {
+  margin-top: 24px;
+  color: var(--muted-on-dark);
+  font-size: 14px;
+  line-height: 1.9;
+}
+
+.column {
+  display: flex;
+  align-items: flex-start;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+
+.column h2 {
+  margin-bottom: 12px;
+  color: var(--gold);
+  font-family: var(--font-editorial), Georgia, serif;
+  font-size: 27px;
+}
+
+.column > a {
+  position: relative;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  padding-bottom: 3px;
+  color: var(--muted-on-dark);
+  font-size: 14px;
+  transition: color 200ms ease;
+}
+
+.column > a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background: var(--gold);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 350ms var(--ease-out);
+}
+
+.column > a:hover,
+.column > a:focus-visible {
+  color: var(--gold-light);
+}
+
+.column > a:hover::after,
+.column > a:focus-visible::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+.column address,
+.hours {
+  color: var(--muted-on-dark);
+  font-size: 14px;
+  font-style: normal;
+  line-height: 1.9;
+}
+
+.hours {
+  margin-top: 10px;
+}
+
+.workspace {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 30px;
+  padding: 28px 0;
+  border-block: 1px solid var(--line-dark);
+}
+
+.workspaceLabel {
+  color: var(--gold);
+  font-size: 11px;
+  letter-spacing: 1.3px;
+}
+
+.workspace p {
+  margin-top: 8px;
+  color: var(--muted-on-dark);
+  font-size: 15px;
+}
+
+.workspace > a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  flex-shrink: 0;
+  padding: 14px 18px;
+  border: 1px solid var(--line-dark);
+  color: var(--gold);
+  font-size: 13px;
+  transition:
+    color 250ms ease,
+    background 250ms ease,
+    border-color 250ms ease;
+}
+
+.workspace > a svg {
+  transition: transform 300ms var(--ease-out);
+}
+
+.workspace > a:hover,
+.workspace > a:focus-visible {
+  border-color: var(--gold);
+  color: var(--aubergine-deep);
+  background: var(--gold);
+}
+
+.workspace > a:hover svg {
+  transform: translate(2px, -2px);
+}
+
+.bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px 24px;
+  padding-block: 25px;
+  color: var(--muted-on-dark);
+  font-size: 12px;
+}
+
+.bottom > span {
+  color: var(--gold);
+}
+
+.bottom a {
+  padding-block: 6px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+@media (max-width: 1000px) {
+  .top {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 44px;
+  }
+
+  .workspace {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 20px;
+  }
+}
+
+@media (max-width: 560px) {
+  .footer {
+    padding-top: 50px;
+  }
+
+  .top {
+    grid-template-columns: 1fr;
+    gap: 34px;
+    padding-bottom: 38px;
+  }
+
+  .column h2 {
+    margin-bottom: 4px;
+  }
+
+  .workspace > a {
+    width: 100%;
+  }
+
+  .bottom {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+
+.column > a { transition: color 250ms, translate 400ms var(--ease-out); }
+.column > a:is(:hover,:focus-visible) { translate: 4px 0; }
+.workspace > a { position: relative; isolation: isolate; overflow: hidden; transition: color 300ms, border-color 300ms, translate 350ms var(--ease-out); }
+.workspace > a::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--gold); transform: translateY(102%); transition: transform 500ms var(--ease-out); }
+.workspace > a:is(:hover,:focus-visible) { background: transparent; translate: 0 -2px; }
+.workspace > a:is(:hover,:focus-visible)::before { transform: translateY(0); }
+.workspace > a:active { translate: 0 1px; }

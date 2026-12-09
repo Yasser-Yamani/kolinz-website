@@ -1,0 +1,51 @@
+.preview { padding: 8px 20px; background: var(--stone-deep); color: var(--ink-secondary); font-size: 13px; text-align: center; }
+.header { position: relative; z-index: 20; background: var(--paper); border-bottom: 1px solid var(--line); }
+.inner { display: flex; align-items: center; justify-content: space-between; gap: 24px; min-height: 108px; }
+.logoLink { position: relative; isolation: isolate; overflow: hidden; display: grid; place-items: center; flex: 0 0 200px; padding: 13px 20px; background: var(--aubergine); }
+.logoLink img { width: 160px; transition: scale 600ms var(--ease-out); }
+.logoLink::after { content: ""; position: absolute; inset: -100%; pointer-events: none; background: linear-gradient(115deg, transparent 42%, rgb(231 212 158 / 16%) 50%, transparent 58%); translate: -60% 0; transition: translate 850ms var(--ease-out); }
+.logoLink:is(:hover,:focus-visible)::after { translate: 60% 0; }
+.logoLink:is(:hover,:focus-visible) img { scale: 1.035; }
+.desktopNav { display: flex; gap: clamp(16px, 2vw, 32px); }
+.desktopNav a { position: relative; padding: 12px 0; font-size: 14px; font-weight: 500; white-space: nowrap; }
+.desktopNav a::after { content: ""; position: absolute; inset: auto 0 4px; height: 2px; background: var(--gold-ink); scale: 0 1; transform-origin: right; transition: scale 420ms var(--ease-out); }
+.desktopNav a:is(:hover,:focus-visible,[aria-current="page"])::after { scale: 1 1; transform-origin: left; }
+.desktopNav a[aria-current="page"] { color: var(--gold-ink); }
+.navArrow { display: none; }
+.workspace { display: inline-flex; align-items: center; gap: 14px; padding: 12px 0; font-size: 13px; }
+.workspace > span { display: grid; place-items: center; width: 30px; height: 30px; border: 1px solid var(--line); border-radius: 50%; font-size: 20px; transition: background 300ms, rotate 400ms var(--ease-out); }
+.workspace:is(:hover,:focus-visible) > span { background: var(--gold); rotate: 45deg; }
+.toggle, .mobilePanel { display: none; }
+@media (max-width: 1100px) {
+  .inner { min-height: 94px; }
+  .desktopNav, .desktopWorkspace { display: none; }
+  .toggle { display: inline-flex; align-items: center; gap: 14px; padding: 12px 14px; min-height: 48px; border: 1px solid var(--line); background: transparent; font-size: 14px; transition: background 250ms; }
+  .toggle:hover { background: var(--stone-deep); }
+  .menuIcon { position: relative; width: 22px; height: 20px; }
+  .menuIcon i { position: absolute; left: 0; top: 6px; width: 22px; height: 1px; background: var(--ink); transition: transform 400ms var(--ease-out); }
+  .menuIcon i:last-child { top: 13px; }
+  .header[data-open="true"] .menuIcon i:first-child { transform: translateY(3.5px) rotate(45deg); }
+  .header[data-open="true"] .menuIcon i:last-child { transform: translateY(-3.5px) rotate(-45deg); }
+  .mobilePanel { display: grid; grid-template-rows: 0fr; visibility: hidden; transition: grid-template-rows 500ms var(--ease-out), visibility 500ms; background: var(--aubergine); color: var(--text-on-dark); }
+  .header[data-open="true"] .mobilePanel { grid-template-rows: 1fr; visibility: visible; }
+  .panelClip { overflow: hidden; min-height: 0; }
+  .mobileInner { padding-block: 18px 28px; }
+  .mobileNav { display: grid; margin-bottom: 20px; }
+  .mobileNav a { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 13px 0; border-bottom: 1px solid var(--line-dark); font-family: var(--font-editorial), Georgia, serif; font-size: 32px; opacity: 0; transform: translateY(10px); transition: opacity 180ms ease, transform 180ms ease, color 200ms; }
+  .header[data-open="true"] .mobileNav a { opacity: 1; transform: none; transition-duration: 400ms; transition-delay: calc(var(--nav-order) * 35ms); }
+  .mobileNav a:is(:hover,:focus-visible,[aria-current="page"]) { color: var(--gold); }
+  .mobileNav .navArrow { display: block; font-family: var(--font-body), sans-serif; font-size: 22px; }
+  .mobileInner :focus-visible { outline-color: var(--gold); }
+  .mobileInner .workspace { color: var(--gold); }
+  .mobileInner .workspace:hover { color: var(--gold-light); }
+  .mobileInner .workspace:hover > span { color: var(--aubergine); }
+}
+@media (max-width: 500px) {
+  .logoLink { flex-basis: 158px; padding: 11px 16px; }
+  .logoLink img { width: 126px; }
+  .inner { gap: 12px; min-height: 86px; }
+  .preview { font-size: 11px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .header *, .header *::after { transition: none !important; }
+}
