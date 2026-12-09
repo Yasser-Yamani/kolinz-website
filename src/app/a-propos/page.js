@@ -168,7 +168,12 @@ export default function AboutPage() {
 
           <div className={styles.principlesGrid}>
             {principles.map((principle) => (
-              <article data-reveal="" data-motion-card="" className={styles.principle} key={principle.number}>
+              <article
+                data-reveal=""
+                data-motion-card=""
+                className={styles.principle}
+                key={principle.number}
+              >
                 <span className={styles.principleNumber}>
                   {principle.number}
                 </span>
@@ -188,7 +193,7 @@ export default function AboutPage() {
             <h2 className="editorial">Parlons de votre situation.</h2>
             <p className={styles.closingDescription}>
               Expliquez-nous votre activité et ce que vous attendez de votre
-              accompagnement comptable.
+              accompagnement comptable
             </p>
           </div>
 
